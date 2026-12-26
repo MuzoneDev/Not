@@ -1,7 +1,12 @@
+import { Toaster } from '@not/ui/components/sonner'
+import { TooltipProvider } from '@not/ui/components/tooltip'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-
+import { useState } from 'react'
+import { PageSkeleton, RouteErrorFallback } from '#/components/route-states'
+import { WEB_STRINGS } from '#/lib/strings'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -15,7 +20,11 @@ export const Route = createRootRoute({
 				content: 'width=device-width, initial-scale=1',
 			},
 			{
-				title: 'TanStack Start Starter',
+				title: WEB_STRINGS.appName,
+			},
+			{
+				name: 'description',
+				content: WEB_STRINGS.appTagline,
 			},
 		],
 		links: [
@@ -29,17 +38,36 @@ export const Route = createRootRoute({
 			},
 		],
 	}),
+	pendingComponent: PageSkeleton,
+	errorComponent: RouteErrorFallback,
 	shellComponent: RootDocument,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const [queryClient] = useState(
+		() =>
+			new QueryClient({
+				defaultOptions: {
+					queries: {
+						staleTime: 30_000,
+						retry: 1,
+					},
+				},
+			}),
+	)
+
 	return (
 		<html lang="en">
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<QueryClientProvider client={queryClient}>
+					<TooltipProvider>
+						{children}
+						<Toaster position="bottom-right" />
+					</TooltipProvider>
+				</QueryClientProvider>
 				{import.meta.env.DEV ? (
 					<TanStackDevtools
 						config={{

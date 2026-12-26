@@ -7,7 +7,10 @@ import { defineConfig } from 'vite'
 
 const config = defineConfig({
 	envDir: '../..',
-	resolve: { tsconfigPaths: true },
+	resolve: {
+		tsconfigPaths: true,
+		dedupe: ['react', 'react-dom'],
+	},
 	plugins: [
 		devtools(),
 		cloudflare({ viteEnvironment: { name: 'ssr' } }),
