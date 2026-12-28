@@ -55,7 +55,7 @@ A task, note, and project manager built for humans and their AI agents. Not orga
 ## Installation
 
 ```sh
-git clone git@github.com:muzaaqi/Not.git
+git clone git@github.com:MuzoneDev/Not.git
 cd Not
 mise install
 bun install
